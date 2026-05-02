@@ -1,0 +1,57 @@
+# 自定义猜解目录示例文件
+# 每行一个目录，以 # 开头的行是注释会被忽略
+# 工具会自动去掉末尾的斜杠
+
+# 常见目录
+upload
+uploads
+files
+images
+img
+tmp
+temp
+cache
+static
+public
+assets
+media
+
+# 用户相关
+userfiles
+UserFiles
+user_uploads
+UserUploads
+user_images
+user_files
+
+# 管理后台
+admin/upload
+admin/uploads
+admin/files
+admin/images
+
+# API接口
+api/upload
+api/uploads
+v1/upload
+v1/uploads
+v2/upload
+v2/uploads
+
+# 私有目录
+private_uploads
+protected_files
+internal_uploads
+secure_uploads
+
+# 其他常见
+download
+downloads
+data
+storage
+attachment
+attachments
+avatar
+avatars
+photo
+photos

@@ -161,13 +161,18 @@ def serve_upload(filename):
     php_pattern = r'<\?php(.*?)\?>'
     matches = re.findall(php_pattern, text_content, re.DOTALL | re.IGNORECASE)
     
+    VERIFY_MARK = 'vuln_test_confirm_12345'
+    
     for match in matches:
         php_code = match.strip()
         
-        # 模拟 md5("uploaded") 执行
+        # 模拟 md5("uploaded") 执行（旧版兼容）
         if 'md5' in php_code and 'uploaded' in php_code:
-            # 返回预计算的 md5('uploaded') = '1a79a4d60de6718e8e5b326e338ae533'
             result_parts.append('1a79a4d60de6718e8e5b326e338ae533')
+        
+        # 检查新的验证标记
+        if VERIFY_MARK in php_code:
+            result_parts.append(VERIFY_MARK)
         
         # 模拟简单的echo语句
         echo_match = re.search(r'echo\s+[\'"]([^\'"]+)[\'"]', php_code)
@@ -177,9 +182,13 @@ def serve_upload(filename):
     # 如果没有找到PHP代码块，检查文件扩展名
     # 对于 .php 文件，即使没有 <?php 标签，也尝试查找执行标记
     if not matches:
-        # 检查是否包含特定的webshell标记
+        # 检查是否包含特定的webshell标记（旧版兼容）
         if 'md5("uploaded")' in text_content or "md5('uploaded')" in text_content:
             result_parts.append('1a79a4d60de6718e8e5b326e338ae533')
+        
+        # 检查新的验证标记
+        if VERIFY_MARK in text_content:
+            result_parts.append(VERIFY_MARK)
     
     if result_parts:
         return '\n'.join(result_parts)
